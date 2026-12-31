@@ -1,3 +1,4 @@
+
 name: Build APK
 on: [push, workflow_dispatch]
 jobs:
@@ -13,6 +14,7 @@ jobs:
         with:
           gradle-version: '8.7'
       - run: gradle assembleDebug
+        working-directory: LiveTune
       - uses: actions/upload-artifact@v4
         with:
           name: LiveTune-apk
